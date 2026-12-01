@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunpetal Acres — a cosy gardening game</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand"><span class="brand-sun">☀</span> Sunpetal Acres</div>
+    <div class="topstat" id="stat-day" title="Day and season">Day 1 · Spring</div>
+    <div class="topstat" id="stat-weather" title="Today's weather">☀ Sunny</div>
+    <div class="topstat coins" id="stat-coins" title="Coins">🪙 40</div>
+    <div class="topstat" id="stat-score" title="Garden score">★ Score 0</div>
+    <div class="top-actions">
+      <button id="btn-endday" title="End the day (Space)">🌙 End Day</button>
+      <button id="btn-sound" title="Sound on/off (M)">🔊 Sound</button>
+      <button id="btn-help" title="How to play (H)">? Help</button>
+    </div>
+  </header>
+
+  <div id="middle">
+    <aside id="toolbar">
+      <h2>Tools</h2>
+      <button class="tool selected" id="tool-can" data-tool="can">
+        <span class="tool-icon">🚰</span><span class="tool-name">Watering Can</span>
+        <span class="tool-key">W</span><span class="tool-desc">Water a bed so its crop grows</span>
+      </button>
+      <button class="tool" id="tool-trowel" data-tool="trowel">
+        <span class="tool-icon">🪏</span><span class="tool-name">Trowel</span>
+        <span class="tool-key">T</span><span class="tool-desc">Till grass into a plantable bed</span>
+      </button>
+      <button class="tool" id="tool-basket" data-tool="basket">
+        <span class="tool-icon">🧺</span><span class="tool-name">Harvest Basket</span>
+        <span class="tool-key">B</span><span class="tool-desc">Pick ripe crops to sell</span>
+      </button>
+      <h2>Seed Pouch <span id="seed-hint">(click a seed, then a bed)</span></h2>
+      <div id="seed-list"></div>
+      <div id="hand-box">
+        <div class="hand-label">In hand</div>
+        <div id="hand-now">🚰 Watering Can</div>
+      </div>
+      <div id="objective-box">
+        <h2>Season Goals</h2>
+        <ul id="objective-list"></ul>
+      </div>
+    </aside>
+
+    <main id="garden-wrap">
+      <canvas id="garden" width="780" height="640"></canvas>
+      <div id="toast"></div>
+      <div id="help-overlay" class="hidden">
+        <div class="help-card">
+          <h2>How to play Sunpetal Acres</h2>
+          <p><b>Goal:</b> grow the finest garden in the vale before Spring ends on Day 30. Earn coins by selling harvests, finish the Season Goals, and chase the best Garden Score.</p>
+          <ol>
+            <li><b>Till</b> a grass patch with the Trowel (T).</li>
+            <li><b>Plant</b> a seed from your Seed Pouch (keys 1–5), then click a tilled bed.</li>
+            <li><b>Water</b> every day with the Watering Can (W). A watered crop grows one stage overnight; a thirsty one stalls, and two dry days wilt it.</li>
+            <li><b>Harvest</b> ripe crops with the Basket (B) and sell them from the Harvest Basket — crops in their favourite season pay 50% more.</li>
+            <li><b>Rain</b> waters every bed for free. <b>End Day</b> (Space) to sleep and grow.</li>
+          </ol>
+          <p class="help-tip">Tip: Moon Pumpkins take 6 days but pay the most. Plant early, water daily.</p>
+          <button id="btn-close-help">Start gardening</button>
+        </div>
+      </div>
+    </main>
+
+    <aside id="sidebar">
+      <section id="calendar-box">
+        <h2>📅 Spring Calendar</h2>
+        <div id="calendar-season">Spring · Day <span id="cal-day">1</span> of 30</div>
+        <div id="calendar-grid"></div>
+        <div id="calendar-legend"><span>☀ Sunny</span><span>⛅ Cloudy</span><span>🌧 Rain</span><span>🌟 Today</span></div>
+      </section>
+      <section id="inventory-box">
+        <h2>🎒 Inventory</h2>
+        <div class="inv-group"><h3>Seeds</h3><ul id="inv-seeds"></ul></div>
+        <div class="inv-group"><h3>Harvest Basket</h3><ul id="inv-harvest"></ul></div>
+        <button id="btn-sell">💰 Sell all harvest · <span id="sell-value">0</span> coins</button>
+      </section>
+      <section id="log-box">
+        <h2>🌿 Garden Diary</h2>
+        <ul id="diary"></ul>
+      </section>
+    </aside>
+  </div>
+
+  <footer id="statusbar">
+    <span id="status-text">Welcome to Sunpetal Acres! Till a bed, plant a seed, water it daily.</span>
+    <span id="status-keys">1–5 seeds · W can · T trowel · B basket · Space end day · M sound · H help</span>
+  </footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
